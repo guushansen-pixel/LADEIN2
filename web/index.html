@@ -13,6 +13,9 @@
      schneller als Namen. Die Rueckmeldungsfarben (ok/warn/bad) bleiben
      bewusst gruen/gelb/rot - die bedeuten etwas. */
   :root {
+    /* Hoehe von Status-/Navigationsleiste; in der APK setzt das apk-builder-Template die echten Werte (Edge-to-Edge ab targetSdk 35). */
+    --sat: env(safe-area-inset-top, 0px);
+    --sab: env(safe-area-inset-bottom, 0px);
     --bg: #F7F3EF;
     --bg-soft: #EDE5DC;
     --card: #FFFFFF;
@@ -84,12 +87,12 @@
     min-height: 100vh;
     overflow-x: hidden;
   }
-  .wrap { max-width: 720px; margin: 0 auto; padding: 16px 16px 40px; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 16px 16px calc(40px + var(--sab)); }
 
   /* --- Kopfzeile ------------------------------------------------------ */
   header {
     display: flex; align-items: center; gap: 12px;
-    padding: 14px 16px; position: sticky; top: 0; z-index: 20;
+    padding: calc(14px + var(--sat)) 16px 14px; position: sticky; top: 0; z-index: 20;
     background: var(--bg); border-bottom: 1px solid var(--border);
   }
   header .title { font-weight: 700; font-size: 19px; flex: 1; min-width: 0;
@@ -309,7 +312,7 @@
   .pickfoot {
     position: sticky; bottom: 0; display: flex; align-items: center; gap: 12px;
     background: var(--bg); border-top: 1px solid var(--border);
-    padding: 12px 0 14px; margin-top: 4px;
+    padding: 12px 0 calc(14px + var(--sab)); margin-top: 4px;
   }
   .pickfoot .cnt { flex: 1; font-weight: 650; }
   .pickfoot .btn { width: auto; }
