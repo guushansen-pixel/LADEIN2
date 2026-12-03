@@ -175,3 +175,5 @@ Eingabefeld verdeckt, Portrait-Lock, Keep-Screen-On, WebView-Force-Dark.
 ## Aktueller Stand
 
 Siehe "Geprueft" in [README.md](README.md).
+
+v1.3 (code 4, 2026-12-03): Neu gebaut mit dem apk-builder-Template vom 2026-12-03: gemeinsame Sicherung über HealthLog (ab HealthLog 1.5). Die App schickt einmal am Tag beim Öffnen still ihren Datenstand an HealthLog und kann von dort wiederhergestellt werden (`AppBackup.java`). Am App-Code nichts geändert.
